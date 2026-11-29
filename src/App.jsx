@@ -3,14 +3,13 @@ import Todo from "./components/Todo.jsx";
 import Title from "./components/Title.jsx";
 import Modal from "./components/Modal.jsx";
 import Counter from "./components/counter.jsx";
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 
 function App() {
   const [showModal, setShowModal] = useState(false);
 
   function onTodoDelete() {
     setShowModal(true);
-    console.log("onTodoDelete()");
   }
 
   function cancelModal() {
@@ -20,6 +19,18 @@ function App() {
   function confirmModal() {
     setShowModal(false);
   }
+
+  useEffect(() => {
+    console.log('ONLY on mount')
+  }, [])
+
+  useEffect(() => {
+    console.log('on mount AND on ${showModal} change')
+  }, [showModal])
+
+  useEffect(() => {
+    console.log('EVERY render')
+  })
 
   return (
     <div>
